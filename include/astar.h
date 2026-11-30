@@ -3,72 +3,69 @@
 #include "types.h"
 #include "grid.h"
 #include <vector>
-#include <unordered_map>
-#include <unordered_set>
-#include <queue>
 #include <functional>
-#include <algorithm>
 
 /**
- * @brief Класс реализации алгоритма A* для поиска пути на сетке
+ * @brief Результат работы алгоритма A*
  * 
- * Алгоритм A* находит кратчайший путь от стартовой точки до конечной
- * с учётом препятствий на сетке. Использует эвристику (Манхэттенское расстояние)
- * для ускорения поиска.
+ * Содержит информацию о найденном пути или статусе неудачи.
+ */
+struct PathResult {
+    std::vector<Point> path;  // Найденный путь (последовательность точек)
+    bool found;               // Флаг: путь найден или нет
+    double total_cost;        // Общая стоимость пути (сумма g_cost)
+    int nodes_explored;       // Количество исследованных узлов
+
+    /**
+     * @brief Конструктор по умолчанию (путь не найден)
+     */
+    PathResult() : found(false), total_cost(0.0), nodes_explored(0) {}
+
+    /**
+     * @brief Конструктор с найденным путём
+     * @param p Найденный путь
+     * @param cost Общая стоимость
+     * @param explored Количество исследованных узлов
+     */
+    PathResult(const std::vector<Point>& p, double cost, int explored)
+        : path(p), found(true), total_cost(cost), nodes_explored(explored) {}
+};
+
+/**
+ * @brief Класс алгоритма A* для поиска пути на сетке
  * 
- * Особенности реализации:
- * - Использует приоритетную очередь (min-heap) для выбора следующего узла
- * - Хранит g_cost в хеш-таблице для быстрого доступа
- * - Восстанавливает путь через указатели parent
- * - Поддерживает 4-связность (Манхэттенское движение)
+ * Реализует модифицированный алгоритм A* с поддержкой:
+ * - 4-связности (Манхэттенское движение)
+ * - Эвристической функции (Манхэттенское расстояние)
+ * - Учёта препятствий
+ * - Возврата полного пути с информацией о стоимости
  */
 class AStar {
 public:
     /**
-     * @brief Конструктор алгоритма
-     * @param grid Указатель на сетку для поиска пути
+     * @brief Конструктор алгоритма A*
+     * @param grid Указатель на сетку (не владеет памятью)
      */
-    explicit AStar(const Grid* grid);
+    AStar(const Grid* grid);
 
     /**
-     * @brief Поиск пути от старта до цели
-     * 
-     * Выполняет алгоритм A* для поиска кратчайшего пути
-     * от start до goal на сетке.
+     * @brief Поиск кратчайшего пути между двумя точками
      * 
      * @param start Стартовая точка
-     * @param goal Конечная точка
-     * @return Вектор точек, представляющих путь (от start до goal включительно)
-     *         Пустой вектор, если путь не найден
+     * @param goal Конечная точка (цель)
+     * @return PathResult Результат поиска (путь или статус неудачи)
      */
-    std::vector<Point> findPath(Point start, Point goal);
+    PathResult findPath(Point start, Point goal);
 
     /**
-     * @brief Получение статистики последнего поиска
-     * @return Количество узлов, обработанных алгоритмом
+     * @brief Получение списка всех исследованных узлов (для визуализации)
+     * @return Вектор точек, которые были раскрыты алгоритмом
      */
-    int getNodesExpanded() const { return nodes_expanded_; }
-
-    /**
-     * @brief Получение длины последнего найденного пути
-     * @return Количество точек в пути (0, если путь не найден)
-     */
-    int getPathLength() const { return path_length_; }
-
-    /**
-     * @brief Очистка внутренних структур данных
-     * 
-     * Вызывается автоматически в начале каждого поиска,
-     * но может быть вызвана вручную для освобождения памяти.
-     */
-    void clear();
+    const std::vector<Point>& getExploredNodes() const { return explored_nodes_; }
 
 private:
-    const Grid* grid_;  ///< Указатель на сетку (не владеет)
+    const Grid* grid_;  // Указатель на сетку (не владеет памятью)
     
-    int nodes_expanded_;  ///< Количество обработанных узлов
-    int path_length_;     ///< Длина найденного пути
-
     /**
      * @brief Эвристическая функция (Манхэттенское расстояние)
      * @param a Первая точка
@@ -78,46 +75,15 @@ private:
     double heuristic(Point a, Point b) const;
 
     /**
-     * @brief Восстановление пути от цели к старту
-     * @param current Узел цели
+     * @brief Восстановление пути от конечной точки к начальной
+     * @param current Конечный узел (цель)
      * @return Вектор точек от старта до цели
      */
     std::vector<Point> reconstructPath(Node* current);
 
     /**
-     * @brief Структура для хранения узла в приоритетной очереди
+     * @brief Список всех исследованных узлов (для отладки и визуализации)
      */
-    struct PriorityQueueNode {
-        Point pos;
-        double f_cost;
-
-        bool operator>(const PriorityQueueNode& other) const {
-            return f_cost > other.f_cost;
-        }
-    };
-
-    /**
-     * @brief Приоритетная очередь (min-heap) для хранения frontier
-     */
-    using PriorityQueue = std::priority_queue<
-        PriorityQueueNode,
-        std::vector<PriorityQueueNode>,
-        std::greater<PriorityQueueNode>
-    >;
-
-    /**
-     * @brief Хеш-таблица для хранения g_cost
-     */
-    using CostMap = std::unordered_map<Point, double, PointHash>;
-
-    /**
-     * @brief Хеш-таблица для хранения parent
-     */
-    using ParentMap = std::unordered_map<Point, Point, PointHash>;
-
-    /**
-     * @brief Хеш-множество для хранения закрытых узлов
-     */
-    using ClosedSet = std::unordered_set<Point, PointHash>;
+    std::vector<Point> explored_nodes_;
 };
 

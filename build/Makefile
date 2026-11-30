@@ -177,6 +177,30 @@ src/grid.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/emc_router.dir/build.make CMakeFiles/emc_router.dir/src/grid.cpp.s
 .PHONY : src/grid.cpp.s
 
+src/io.o: src/io.cpp.o
+.PHONY : src/io.o
+
+# target to build an object file
+src/io.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/emc_router.dir/build.make CMakeFiles/emc_router.dir/src/io.cpp.o
+.PHONY : src/io.cpp.o
+
+src/io.i: src/io.cpp.i
+.PHONY : src/io.i
+
+# target to preprocess a source file
+src/io.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/emc_router.dir/build.make CMakeFiles/emc_router.dir/src/io.cpp.i
+.PHONY : src/io.cpp.i
+
+src/io.s: src/io.cpp.s
+.PHONY : src/io.s
+
+# target to generate assembly for a file
+src/io.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/emc_router.dir/build.make CMakeFiles/emc_router.dir/src/io.cpp.s
+.PHONY : src/io.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -216,6 +240,9 @@ help:
 	@echo "... src/grid.o"
 	@echo "... src/grid.i"
 	@echo "... src/grid.s"
+	@echo "... src/io.o"
+	@echo "... src/io.i"
+	@echo "... src/io.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

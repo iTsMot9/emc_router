@@ -545,7 +545,9 @@ CMakeFiles/emc_router.dir/src/grid.cpp.o: /home/itsmot9/IU7/diplom/emc_router/sr
   /usr/lib/gcc/x86_64-pc-linux-gnu/16/include/stddef.h
 
 CMakeFiles/emc_router.dir/src/main.cpp.o: /home/itsmot9/IU7/diplom/emc_router/src/main.cpp \
+  /home/itsmot9/IU7/diplom/emc_router/include/astar.h \
   /home/itsmot9/IU7/diplom/emc_router/include/grid.h \
+  /home/itsmot9/IU7/diplom/emc_router/include/io.h \
   /home/itsmot9/IU7/diplom/emc_router/include/types.h \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
@@ -628,9 +630,11 @@ CMakeFiles/emc_router.dir/src/main.cpp.o: /home/itsmot9/IU7/diplom/emc_router/sr
   /usr/include/bits/wchar.h \
   /usr/include/bits/wctype-wchar.h \
   /usr/include/bits/wordsize.h \
+  /usr/include/c++/16/algorithm \
   /usr/include/c++/16/array \
   /usr/include/c++/16/backward/binders.h \
   /usr/include/c++/16/bit \
+  /usr/include/c++/16/bits/algorithmfwd.h \
   /usr/include/c++/16/bits/alloc_traits.h \
   /usr/include/c++/16/bits/allocator.h \
   /usr/include/c++/16/bits/basic_ios.h \
@@ -691,20 +695,24 @@ CMakeFiles/emc_router.dir/src/main.cpp.o: /home/itsmot9/IU7/diplom/emc_router/sr
   /usr/include/c++/16/bits/stdexcept_except.h \
   /usr/include/c++/16/bits/stdexcept_throw.h \
   /usr/include/c++/16/bits/stdexcept_throwfwd.h \
+  /usr/include/c++/16/bits/stl_algo.h \
   /usr/include/c++/16/bits/stl_algobase.h \
   /usr/include/c++/16/bits/stl_bvector.h \
   /usr/include/c++/16/bits/stl_construct.h \
   /usr/include/c++/16/bits/stl_function.h \
+  /usr/include/c++/16/bits/stl_heap.h \
   /usr/include/c++/16/bits/stl_iterator.h \
   /usr/include/c++/16/bits/stl_iterator_base_funcs.h \
   /usr/include/c++/16/bits/stl_iterator_base_types.h \
   /usr/include/c++/16/bits/stl_pair.h \
+  /usr/include/c++/16/bits/stl_tempbuf.h \
   /usr/include/c++/16/bits/stl_uninitialized.h \
   /usr/include/c++/16/bits/stl_vector.h \
   /usr/include/c++/16/bits/streambuf.tcc \
   /usr/include/c++/16/bits/streambuf_iterator.h \
   /usr/include/c++/16/bits/string_view.tcc \
   /usr/include/c++/16/bits/stringfwd.h \
+  /usr/include/c++/16/bits/uniform_int_dist.h \
   /usr/include/c++/16/bits/unordered_map.h \
   /usr/include/c++/16/bits/uses_allocator.h \
   /usr/include/c++/16/bits/uses_allocator_args.h \
@@ -743,6 +751,8 @@ CMakeFiles/emc_router.dir/src/main.cpp.o: /home/itsmot9/IU7/diplom/emc_router/sr
   /usr/include/c++/16/locale \
   /usr/include/c++/16/new \
   /usr/include/c++/16/ostream \
+  /usr/include/c++/16/pstl/execution_defs.h \
+  /usr/include/c++/16/pstl/glue_algorithm_defs.h \
   /usr/include/c++/16/pstl/pstl_config.h \
   /usr/include/c++/16/sstream \
   /usr/include/c++/16/stdexcept \
@@ -854,6 +864,8 @@ CMakeFiles/emc_router.dir/src/astar.cpp.o:
 /usr/lib/crti.o:
 
 /usr/lib/Scrt1.o:
+
+/home/itsmot9/IU7/diplom/emc_router/include/io.h:
 
 /usr/include/c++/16/x86_64-pc-linux-gnu/bits/messages_members.h:
 

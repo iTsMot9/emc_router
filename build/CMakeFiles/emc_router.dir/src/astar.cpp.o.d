@@ -173,11 +173,11 @@ CMakeFiles/emc_router.dir/src/astar.cpp.o: \
  /usr/include/c++/16/bits/basic_ios.tcc \
  /usr/include/c++/16/bits/ostream_print.h \
  /usr/include/c++/16/bits/ostream.tcc /usr/include/c++/16/istream \
- /usr/include/c++/16/bits/istream.tcc /usr/include/c++/16/unordered_set \
- /usr/include/c++/16/bits/unordered_set.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/bits/istream.tcc /usr/include/c++/16/queue \
  /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
  /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
- /usr/include/c++/16/bits/stl_queue.h /usr/include/c++/16/algorithm \
+ /usr/include/c++/16/bits/stl_queue.h /usr/include/c++/16/unordered_set \
+ /usr/include/c++/16/bits/unordered_set.h /usr/include/c++/16/algorithm \
  /usr/include/c++/16/bits/stl_algo.h \
  /usr/include/c++/16/bits/algorithmfwd.h \
  /usr/include/c++/16/bits/uniform_int_dist.h \

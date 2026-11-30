@@ -1,0 +1,22 @@
+# Grid visualization
+# S=Start, G=Goal, *=Path, o=Explored, #=Obstacle, .=Free
+# Size: 15x15
+
+   0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 
+  -------------------------------
+ 0|S o . . . . . . . . . . . . . |
+ 1|* o o o o o o o o o o o o o o |
+ 2|* o o o o o o o o o o o . o o |
+ 3|* * * o o o o o o o o o o o o |
+ 4|. . * * * * o o . . o o o o o |
+ 5|. . . . o * . . . . . . . . o |
+ 6|. . . . o * * * * o o o o o o |
+ 7|. . . . o . . o * * * * * * o |
+ 8|. . . . o o o o . . . . o * o |
+ 9|. . . . . . . o o o o o o * o |
+10|. . . . . . . o o o o o . * . |
+11|. . . . . . . . o o o . . * o |
+12|. . . . . . . . . o . . . * * |
+13|. . . . . . . . . . . . . . * |
+14|. . . . . . . . . . . . . . G |
+  -------------------------------

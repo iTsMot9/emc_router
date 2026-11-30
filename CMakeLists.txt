@@ -22,6 +22,7 @@ add_executable(emc_router
     src/main.cpp
     src/grid.cpp
     src/astar.cpp
+    src/io.cpp
 )
 
 # Вывод информации при сборке

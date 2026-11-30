@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/itsmot9/IU7/diplom/emc_router/src/astar.cpp" "CMakeFiles/emc_router.dir/src/astar.cpp.o" "gcc" "CMakeFiles/emc_router.dir/src/astar.cpp.o.d"
   "/home/itsmot9/IU7/diplom/emc_router/src/grid.cpp" "CMakeFiles/emc_router.dir/src/grid.cpp.o" "gcc" "CMakeFiles/emc_router.dir/src/grid.cpp.o.d"
+  "/home/itsmot9/IU7/diplom/emc_router/src/io.cpp" "CMakeFiles/emc_router.dir/src/io.cpp.o" "gcc" "CMakeFiles/emc_router.dir/src/io.cpp.o.d"
   "/home/itsmot9/IU7/diplom/emc_router/src/main.cpp" "CMakeFiles/emc_router.dir/src/main.cpp.o" "gcc" "CMakeFiles/emc_router.dir/src/main.cpp.o.d"
   "" "emc_router" "gcc" "CMakeFiles/emc_router.dir/link.d"
   )
