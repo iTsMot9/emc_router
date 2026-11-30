@@ -181,4 +181,16 @@ CMakeFiles/emc_router.dir/src/main.cpp.o: \
  /usr/include/c++/16/bits/stl_bvector.h \
  /usr/include/c++/16/bits/vector.tcc /usr/include/c++/16/array \
  /usr/include/c++/16/compare \
- /home/itsmot9/IU7/diplom/emc_router/include/grid.h
+ /home/itsmot9/IU7/diplom/emc_router/include/grid.h \
+ /home/itsmot9/IU7/diplom/emc_router/include/astar.h \
+ /usr/include/c++/16/unordered_set \
+ /usr/include/c++/16/bits/unordered_set.h /usr/include/c++/16/queue \
+ /usr/include/c++/16/deque /usr/include/c++/16/bits/stl_deque.h \
+ /usr/include/c++/16/bits/deque.tcc /usr/include/c++/16/bits/stl_heap.h \
+ /usr/include/c++/16/bits/stl_queue.h /usr/include/c++/16/algorithm \
+ /usr/include/c++/16/bits/stl_algo.h \
+ /usr/include/c++/16/bits/algorithmfwd.h \
+ /usr/include/c++/16/bits/uniform_int_dist.h \
+ /usr/include/c++/16/bits/stl_tempbuf.h \
+ /usr/include/c++/16/pstl/glue_algorithm_defs.h \
+ /usr/include/c++/16/pstl/execution_defs.h

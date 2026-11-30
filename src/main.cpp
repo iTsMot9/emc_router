@@ -2,80 +2,150 @@
 #include <iomanip>
 #include "types.h"
 #include "grid.h"
+#include "astar.h"
 
 /**
  * @brief Точка входа в программу
  * 
- * Тестирование класса Grid на Шаге 1.2
+ * Тестирование алгоритма A* на Шаге 1.3
  */
 int main() {
-    std::cout << "=== EMC Router - Шаг 1.2 ===" << std::endl;
-    std::cout << "Тестирование класса Grid\n" << std::endl;
+    std::cout << "=== EMC Router - Шаг 1.3 ===" << std::endl;
+    std::cout << "Тестирование алгоритма A*\n" << std::endl;
 
     try {
-        // Тест 1: Создание сетки
-        std::cout << "Тест 1: Создание сетки 10x10" << std::endl;
-        Grid grid(10, 10);
-        std::cout << "Размер сетки: " << grid.getWidth() << "x" << grid.getHeight() << std::endl;
-        grid.print();
-
-        // Тест 2: Установка препятствий
-        std::cout << "\nТест 2: Установка препятствий" << std::endl;
-        grid.setObstacle(Point(3, 3));
-        grid.setObstacle(Point(3, 4));
-        grid.setObstacle(Point(3, 5));
-        grid.setObstacle(Point(4, 3));
-        grid.setObstacle(Point(5, 3));
-        std::cout << "Препятствия установлены в форме буквы 'T'" << std::endl;
-        grid.print();
-
-        // Тест 3: Проверка проходимости
-        std::cout << "\nТест 3: Проверка проходимости" << std::endl;
-        Point test_point(3, 2);
-        std::cout << "Точка (" << test_point.x << "," << test_point.y << ") проходима? " 
-                  << (grid.isPassable(test_point) ? "Да" : "Нет") << std::endl;
+        // Создаём сетку 20x20
+        Grid grid(20, 20);
         
-        test_point = Point(3, 3);
-        std::cout << "Точка (" << test_point.x << "," << test_point.y << ") проходима? " 
-                  << (grid.isPassable(test_point) ? "Да" : "Нет") << std::endl;
-
-        // Тест 4: Получение соседей
-        std::cout << "\nТест 4: Получение проходимых соседей" << std::endl;
-        test_point = Point(3, 2);
-        auto neighbors = grid.getNeighbors(test_point);
-        std::cout << "Проходимые соседи точки (" << test_point.x << "," << test_point.y << "):" << std::endl;
-        for (const auto& n : neighbors) {
-            std::cout << "  (" << n.x << "," << n.y << ")" << std::endl;
+        // Тест 1: Простой путь без препятствий
+        std::cout << "Тест 1: Простой путь без препятствий" << std::endl;
+        Point start1(0, 0);
+        Point goal1(19, 19);
+        
+        AStar astar1(&grid);
+        std::vector<Point> path1 = astar1.findPath(start1, goal1);
+        
+        std::cout << "Путь от (" << start1.x << "," << start1.y 
+                  << ") до (" << goal1.x << "," << goal1.y << ")" << std::endl;
+        std::cout << "Длина пути: " << path1.size() << " точек" << std::endl;
+        std::cout << "Обработано узлов: " << astar1.getNodesExpanded() << std::endl;
+        
+        if (!path1.empty()) {
+            grid.print(path1);
         }
 
-        // Тест 5: Отметка точек на сетке
-        std::cout << "\nТест 5: Отметка точек на сетке" << std::endl;
-        std::vector<Point> marked = {Point(0, 0), Point(9, 9), Point(5, 5)};
-        grid.print(marked);
-
-        // Тест 6: Удаление препятствия
-        std::cout << "\nТест 6: Удаление препятствия" << std::endl;
-        grid.clearObstacle(Point(3, 3));
-        std::cout << "Препятствие в точке (3,3) удалено" << std::endl;
-        grid.print();
-
-        // Тест 7: Проверка границ
-        std::cout << "\nТест 7: Проверка границ" << std::endl;
-        Point out_of_bounds(-1, 5);
-        std::cout << "Точка (" << out_of_bounds.x << "," << out_of_bounds.y << ") в границах? " 
-                  << (grid.isInBounds(out_of_bounds) ? "Да" : "Нет") << std::endl;
+        // Тест 2: Путь с препятствиями
+        std::cout << "\n\nТест 2: Путь с препятствиями (стена)" << std::endl;
+        Grid grid2(20, 20);
         
-        out_of_bounds = Point(5, 15);
-        std::cout << "Точка (" << out_of_bounds.x << "," << out_of_bounds.y << ") в границах? " 
-                  << (grid.isInBounds(out_of_bounds) ? "Да" : "Нет") << std::endl;
+        // Создаём стену с проходом
+        for (int y = 0; y < 15; ++y) {
+            grid2.setObstacle(Point(10, y));
+        }
+        
+        Point start2(5, 10);
+        Point goal2(15, 10);
+        
+        AStar astar2(&grid2);
+        std::vector<Point> path2 = astar2.findPath(start2, goal2);
+        
+        std::cout << "Путь от (" << start2.x << "," << start2.y 
+                  << ") до (" << goal2.x << "," << goal2.y << ")" << std::endl;
+        std::cout << "Длина пути: " << path2.size() << " точек" << std::endl;
+        std::cout << "Обработано узлов: " << astar2.getNodesExpanded() << std::endl;
+        
+        if (!path2.empty()) {
+            // Отмечаем старт и цель
+            std::vector<Point> marked = {start2, goal2};
+            grid2.print(path2);
+        }
 
-        // Тест 8: Полная очистка
-        std::cout << "\nТест 8: Полная очистка сетки" << std::endl;
-        grid.clearAll();
-        std::cout << "Сетка очищена" << std::endl;
-        grid.print();
+        // Тест 3: Путь вокруг препятствия
+        std::cout << "\n\nТест 3: Путь вокруг прямоугольного препятствия" << std::endl;
+        Grid grid3(20, 20);
+        
+        // Создаём прямоугольное препятствие
+        for (int x = 5; x <= 10; ++x) {
+            for (int y = 5; y <= 10; ++y) {
+                grid3.setObstacle(Point(x, y));
+            }
+        }
+        
+        Point start3(2, 7);
+        Point goal3(15, 7);
+        
+        AStar astar3(&grid3);
+        std::vector<Point> path3 = astar3.findPath(start3, goal3);
+        
+        std::cout << "Путь от (" << start3.x << "," << start3.y 
+                  << ") до (" << goal3.x << "," << goal3.y << ")" << std::endl;
+        std::cout << "Длина пути: " << path3.size() << " точек" << std::endl;
+        std::cout << "Обработано узлов: " << astar3.getNodesExpanded() << std::endl;
+        
+        if (!path3.empty()) {
+            grid3.print(path3);
+        }
 
-        std::cout << "\n=== Все тесты пройдены успешно ===" << std::endl;
+        // Тест 4: Путь не найден (цель заблокирована)
+        std::cout << "\n\nТест 4: Путь не найден (цель заблокирована)" << std::endl;
+        Grid grid4(10, 10);
+        
+        // Окружаем цель препятствиями
+        grid4.setObstacle(Point(7, 6));
+        grid4.setObstacle(Point(7, 8));
+        grid4.setObstacle(Point(6, 7));
+        grid4.setObstacle(Point(8, 7));
+        
+        Point start4(2, 2);
+        Point goal4(7, 7);
+        
+        AStar astar4(&grid4);
+        std::vector<Point> path4 = astar4.findPath(start4, goal4);
+        
+        std::cout << "Путь от (" << start4.x << "," << start4.y 
+                  << ") до (" << goal4.x << "," << goal4.y << ")" << std::endl;
+        std::cout << "Длина пути: " << path4.size() << " точек" << std::endl;
+        
+        if (path4.empty()) {
+            std::cout << "Путь не найден (как и ожидалось)" << std::endl;
+        }
+        
+        grid4.print();
+
+        // Тест 5: Сложный лабиринт
+        std::cout << "\n\nТест 5: Сложный лабиринт" << std::endl;
+        Grid grid5(30, 20);
+        
+        // Создаём лабиринт
+        for (int x = 5; x < 25; ++x) {
+            grid5.setObstacle(Point(x, 5));
+        }
+        for (int y = 5; y < 15; ++y) {
+            grid5.setObstacle(Point(15, y));
+        }
+        for (int x = 5; x < 20; ++x) {
+            grid5.setObstacle(Point(x, 15));
+        }
+        // Проходы
+        grid5.clearObstacle(Point(10, 5));
+        grid5.clearObstacle(Point(20, 15));
+        
+        Point start5(2, 10);
+        Point goal5(27, 10);
+        
+        AStar astar5(&grid5);
+        std::vector<Point> path5 = astar5.findPath(start5, goal5);
+        
+        std::cout << "Путь от (" << start5.x << "," << start5.y 
+                  << ") до (" << goal5.x << "," << goal5.y << ")" << std::endl;
+        std::cout << "Длина пути: " << path5.size() << " точек" << std::endl;
+        std::cout << "Обработано узлов: " << astar5.getNodesExpanded() << std::endl;
+        
+        if (!path5.empty()) {
+            grid5.print(path5);
+        }
+
+        std::cout << "\n=== Все тесты завершены ===" << std::endl;
 
     } catch (const std::exception& e) {
         std::cerr << "\nОшибка: " << e.what() << std::endl;
