@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/emc_router.dir/link.d CMakeFiles/emc_router.dir/src/main.cpp.o CMakeFiles/emc_router.dir/src/grid.cpp.o CMakeFiles/emc_router.dir/src/astar.cpp.o -o emc_router
