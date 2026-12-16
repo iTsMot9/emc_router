@@ -1,3 +1,4 @@
+/home/itsmot9/IU7/diplom/emc_router/build/CMakeFiles/emc_core.dir
 /home/itsmot9/IU7/diplom/emc_router/build/CMakeFiles/emc_router.dir
 /home/itsmot9/IU7/diplom/emc_router/build/CMakeFiles/edit_cache.dir
 /home/itsmot9/IU7/diplom/emc_router/build/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,2 @@
+/usr/bin/ar qc libemc_core.a CMakeFiles/emc_core.dir/src/grid.cpp.o CMakeFiles/emc_core.dir/src/astar.cpp.o CMakeFiles/emc_core.dir/src/net.cpp.o CMakeFiles/emc_core.dir/src/router.cpp.o CMakeFiles/emc_core.dir/src/emc_model.cpp.o CMakeFiles/emc_core.dir/src/parallel_router.cpp.o CMakeFiles/emc_core.dir/src/result_json.cpp.o CMakeFiles/emc_core.dir/src/config.cpp.o
+/usr/bin/ranlib libemc_core.a

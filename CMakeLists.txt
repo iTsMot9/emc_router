@@ -1,30 +1,33 @@
-# Минимальная версия CMake
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.14)
+project(emc_router VERSION 2.0 LANGUAGES CXX)
 
-# Название проекта и версия C++
-project(emc_router VERSION 1.0 LANGUAGES CXX)
-
-# Стандарт C++17
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-# Добавляем папку include для поиска заголовочных файлов
-include_directories(${CMAKE_SOURCE_DIR}/include)
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
 
-# Оптимизация для релизной сборки
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
     add_compile_options(-O3)
 endif()
 
-# Исполняемый файл
-add_executable(emc_router
-    src/main.cpp
+include_directories(${CMAKE_SOURCE_DIR}/include)
+include_directories(${CMAKE_SOURCE_DIR}/third_party)
+
+add_library(emc_core STATIC
     src/grid.cpp
     src/astar.cpp
-    src/io.cpp
+    src/net.cpp
+    src/router.cpp
+    src/emc_model.cpp
+    src/parallel_router.cpp
+    src/result_json.cpp
+    src/config.cpp
 )
 
-# Вывод информации при сборке
-message(STATUS "Building EMC Router v${PROJECT_VERSION}")
-message(STATUS "C++ Standard: ${CMAKE_CXX_STANDARD}")
+add_executable(emc_router src/main.cpp)
+target_link_libraries(emc_router PRIVATE emc_core)
+
+message(STATUS "Building EMC Router v${PROJECT_VERSION} (C++${CMAKE_CXX_STANDARD})")

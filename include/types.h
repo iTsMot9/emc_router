@@ -1,170 +1,72 @@
 #pragma once
 
 #include <cmath>
+#include <cstddef>
 #include <functional>
+#include <string>
+#include <vector>
 #include <limits>
+#include <algorithm>
 
-// ============================================================================
-// Базовые типы данных для алгоритма трассировки
-// ============================================================================
-
-/**
- * @brief Точка на дискретной сетке печатной платы
- * 
- * Представляет координаты ячейки в двумерной сетке.
- * Используется для хранения позиций контактов, препятствий, 
- * узлов графа и маршрутов.
- */
 struct Point {
-    int x;  // Координата по горизонтали (столбец сетки)
-    int y;  // Координата по вертикали (строка сетки)
-
-    /**
-     * @brief Конструктор по умолчанию (создаёт точку (0, 0))
-     */
-    Point() : x(0), y(0) {}
-
-    /**
-     * @brief Конструктор с заданными координатами
-     * @param x_coord Координата по X
-     * @param y_coord Координата по Y
-     */
-    Point(int x_coord, int y_coord) : x(x_coord), y(y_coord) {}
-
-    /**
-     * @brief Оператор сравнения на равенство
-     */
-    bool operator==(const Point& other) const {
-        return x == other.x && y == other.y;
+    int x, y, layer;
+    Point() : x(0), y(0), layer(0) {}
+    Point(int x_, int y_, int layer_ = 0) : x(x_), y(y_), layer(layer_) {}
+    bool operator==(const Point& o) const { return x == o.x && y == o.y && layer == o.layer; }
+    bool operator!=(const Point& o) const { return !(*this == o); }
+    bool operator<(const Point& o) const {
+        if (layer != o.layer) return layer < o.layer;
+        if (y != o.y) return y < o.y;
+        return x < o.x;
     }
-
-    /**
-     * @brief Оператор сравнения на неравенство
-     */
-    bool operator!=(const Point& other) const {
-        return !(*this == other);
-    }
-
-    /**
-     * @brief Оператор "меньше" для упорядочивания (нужен для std::set)
-     */
-    bool operator<(const Point& other) const {
-        if (y != other.y) return y < other.y;
-        return x < other.x;
-    }
-
-    /**
-     * @brief Вычисление Манхэттенского расстояния до другой точки
-     * @param other Другая точка
-     * @return Манхэттенское расстояние |x1-x2| + |y1-y2|
-     */
-    int manhattanDistance(const Point& other) const {
-        return std::abs(x - other.x) + std::abs(y - other.y);
-    }
-
-    /**
-     * @brief Вычисление Евклидова расстояния до другой точки
-     * @param other Другая точка
-     * @return Евклидово расстояние sqrt((x1-x2)^2 + (y1-y2)^2)
-     */
-    double euclideanDistance(const Point& other) const {
-        int dx = x - other.x;
-        int dy = y - other.y;
-        return std::sqrt(dx * dx + dy * dy);
-    }
+    int manhattan2D(const Point& o) const { return std::abs(x - o.x) + std::abs(y - o.y); }
 };
 
-/**
- * @brief Хеш-функция для Point
- * 
- * Необходима для использования Point в качестве ключа 
- * в std::unordered_map и std::unordered_set.
- */
 struct PointHash {
     std::size_t operator()(const Point& p) const {
-        // Комбинируем хеши координат
-        std::size_t h1 = std::hash<int>()(p.x);
-        std::size_t h2 = std::hash<int>()(p.y);
-        // Используем операцию " XOR с битовым сдвигом" для лучшего распределения
-        return h1 ^ (h2 << 1);
+        std::size_t h = std::hash<int>()(p.x);
+        h ^= std::hash<int>()(p.y) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+        h ^= std::hash<int>()(p.layer) + 0x9e3779b97f4a7c15ULL + (h << 6) + (h >> 2);
+        return h;
     }
 };
 
-/**
- * @brief Направление движения на сетке
- * 
- * Используется для хранения информации о том, 
- * в каком направлении был сделан шаг при трассировке.
- */
-enum class Direction {
-    UP,     // Вверх (y - 1)
-    DOWN,   // Вниз (y + 1)
-    LEFT,   // Влево (x - 1)
-    RIGHT,  // Вправо (x + 1)
-    NONE    // Нет направления (для стартовой точки)
-};
+enum class Direction { UP, DOWN, LEFT, RIGHT, VIA_UP, VIA_DOWN, NONE };
 
-/**
- * @brief Узел графа для алгоритма A*
- * 
- * Представляет вершину в графе поиска пути.
- * Содержит информацию о позиции, стоимости пути и родителе 
- * для восстановления маршрута.
- */
-struct Node {
-    Point pos;              // Позиция узла на сетке
-    double g_cost;          // Стоимость пути от старта до этого узла
-    double h_cost;          // Эвристическая оценка оставшегося пути до цели
-    Node* parent;           // Указатель на родительский узел (для восстановления пути)
-    Direction direction;    // Направление, из которого пришли в этот узел
+// Класс цепи (для k_type в ЭМС-модели)
+enum class NetClass { HF = 0, LF = 1, PWR = 2 };
 
-    /**
-     * @brief Конструктор по умолчанию
-     * 
-     * Необходим для использования Node в STL-контейнерах
-     * (например, std::unordered_map::operator[]).
-     * Инициализирует все поля значениями по умолчанию.
-     */
-    Node() 
-        : pos(0, 0), 
-          g_cost(0.0), 
-          h_cost(0.0), 
-          parent(nullptr), 
-          direction(Direction::NONE) {}
-
-    /**
-     * @brief Конструктор узла с параметрами
-     * @param position Позиция на сетке
-     * @param g Стоимость от старта
-     * @param h Эвристика до цели
-     * @param par Указатель на родителя (по умолчанию nullptr)
-     * @param dir Направление движения (по умолчанию NONE)
-     */
-    Node(Point position, double g, double h, Node* par = nullptr, Direction dir = Direction::NONE)
-        : pos(position), g_cost(g), h_cost(h), parent(par), direction(dir) {}
-
-    /**
-     * @brief Полная стоимость узла f = g + h
-     * @return Сумма накопленной стоимости и эвристики
-     */
-    double f_cost() const {
-        return g_cost + h_cost;
+inline Direction directionFromTo(Point from, Point to) {
+    if (from.x == to.x && from.y == to.y) {
+        if (to.layer > from.layer) return Direction::VIA_UP;
+        if (to.layer < from.layer) return Direction::VIA_DOWN;
+        return Direction::NONE;
     }
-
-    /**
-     * @brief Оператор сравнения для приоритетной очереди (min-heap)
-     */
-    bool operator>(const Node& other) const {
-        return f_cost() > other.f_cost();
-    }
-};
-/**
- * @brief Константы для алгоритма
- */
-namespace Constants {
-    constexpr double INF = std::numeric_limits<double>::infinity();  // Бесконечность
-    constexpr double EPSILON = 1e-9;                                  // Точность сравнения
-    constexpr int DEFAULT_GRID_WIDTH = 100;                          // Ширина сетки по умолчанию
-    constexpr int DEFAULT_GRID_HEIGHT = 100;                         // Высота сетки по умолчанию
+    if (to.y < from.y) return Direction::UP;
+    if (to.y > from.y) return Direction::DOWN;
+    if (to.x < from.x) return Direction::LEFT;
+    return Direction::RIGHT;
 }
 
+struct Segment {
+    Point p1, p2;
+    int net_id = -1;
+    Segment() = default;
+    Segment(Point a, Point b, int net = -1) : p1(a), p2(b), net_id(net) {}
+    bool is_via() const { return p1.x == p2.x && p1.y == p2.y && p1.layer != p2.layer; }
+    int length() const { return is_via() ? 0 : p1.manhattan2D(p2); }
+    bool is_horizontal() const { return p1.y == p2.y && p1.x != p2.x; }
+    bool is_vertical()   const { return p1.x == p2.x && p1.y != p2.y; }
+};
+
+struct Net {
+    int id = -1;
+    std::string name;
+    std::vector<Point> pins;
+    int priority = 0;
+    double width_mm = 0.25;
+    std::vector<Point> clear_cells;
+    NetClass net_class = NetClass::LF;   // <-- НОВОЕ
+};
+
+namespace Constants { constexpr double EPSILON = 1e-9; }

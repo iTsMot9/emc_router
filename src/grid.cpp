@@ -1,157 +1,73 @@
 #include "grid.h"
-#include <algorithm>
-#include <iomanip> 
+#include <iostream>
 
-/**
- * @brief Конструктор сетки
- */
-Grid::Grid(int width, int height) : width_(width), height_(height) {
-    if (width <= 0 || height <= 0) {
-        throw std::invalid_argument("Grid dimensions must be positive");
-    }
-    
-    // Инициализируем сетку нулями (все ячейки свободны)
-    data_.assign(height, std::vector<int>(width, 0));
+Grid::Grid(int width, int height, int layers)
+    : width_(width), height_(height), layers_(layers) {
+    if (width_  <= 0) throw std::invalid_argument("Grid: width must be positive");
+    if (height_ <= 0) throw std::invalid_argument("Grid: height must be positive");
+    if (layers_ <= 0) throw std::invalid_argument("Grid: layers must be positive");
+    data_.assign(layers_,
+                 std::vector<std::vector<int>>(height_,
+                                               std::vector<int>(width_, 0)));
 }
 
-/**
- * @brief Проверка границ
- */
 bool Grid::isInBounds(Point p) const {
-    return p.x >= 0 && p.x < width_ && p.y >= 0 && p.y < height_;
+    return p.x >= 0 && p.x < width_
+        && p.y >= 0 && p.y < height_
+        && p.layer >= 0 && p.layer < layers_;
 }
 
-/**
- * @brief Проверка проходимости
- */
-bool Grid::isPassable(Point p) const {
-    if (!isInBounds(p)) {
-        return false;
-    }
-    return data_[p.y][p.x] == 0;
+bool Grid::isPassable(Point p, int net_id) const {
+    if (!isInBounds(p)) return false;
+    int val = data_[p.layer][p.y][p.x];
+    if (val == 0) return true;                    // Пустая ячейка
+    if (net_id != -1 && val == net_id + 1) return true; // Своя же трасса
+    return false;                                 // Чужое препятствие
 }
 
-/**
- * @brief Установка препятствия
- */
-void Grid::setObstacle(Point p) {
-    if (!isInBounds(p)) {
-        throw std::out_of_range("Point is out of grid bounds");
-    }
-    data_[p.y][p.x] = 1;
+void Grid::setObstacle(Point p, int net_id) {
+    if (!isInBounds(p)) throw std::out_of_range("setObstacle: out of bounds");
+    data_[p.layer][p.y][p.x] = net_id; // Сохраняем id препятствия
 }
 
-/**
- * @brief Удаление препятствия
- */
 void Grid::clearObstacle(Point p) {
-    if (!isInBounds(p)) {
-        throw std::out_of_range("Point is out of grid bounds");
-    }
-    data_[p.y][p.x] = 0;
+    if (!isInBounds(p)) throw std::out_of_range("clearObstacle: out of bounds");
+    data_[p.layer][p.y][p.x] = 0;
 }
 
-/**
- * @brief Получение проходимых соседей
- */
-std::vector<Point> Grid::getNeighbors(Point p) const {
-    std::vector<Point> neighbors;
-    
-    // 4-связность: вверх, вниз, влево, вправо
-    // Порядок важен для детерминированности алгоритма
-    const int dx[] = {0, 0, -1, 1};  // LEFT, RIGHT, UP, DOWN
-    const int dy[] = {-1, 1, 0, 0};  // UP, DOWN, LEFT, RIGHT
-
-    for (int i = 0; i < 4; ++i) {
-        Point next_p(p.x + dx[i], p.y + dy[i]);
-        if (isPassable(next_p)) {
-            neighbors.push_back(next_p);
-        }
-    }
-    
-    return neighbors;
-}
-
-/**
- * @brief Получение всех соседей (включая непроходимые)
- */
-std::vector<Point> Grid::getAllNeighbors(Point p) const {
-    std::vector<Point> neighbors;
-    
-    const int dx[] = {0, 0, -1, 1};
-    const int dy[] = {-1, 1, 0, 0};
-
-    for (int i = 0; i < 4; ++i) {
-        Point next_p(p.x + dx[i], p.y + dy[i]);
-        if (isInBounds(next_p)) {
-            neighbors.push_back(next_p);
-        }
-    }
-    
-    return neighbors;
-}
-
-/**
- * @brief Полная очистка сетки
- */
 void Grid::clearAll() {
-    for (int y = 0; y < height_; ++y) {
-        for (int x = 0; x < width_; ++x) {
-            data_[y][x] = 0;
-        }
-    }
+    for (auto& l : data_) for (auto& r : l) for (auto& c : r) c = 0;
 }
 
-/**
- * @brief Вывод сетки в консоль
- */
+std::vector<Point> Grid::getAllNeighbors(Point p) const {
+    std::vector<Point> r;
+    r.reserve(6);
+    if (p.y > 0)           r.emplace_back(p.x, p.y - 1, p.layer);
+    if (p.y < height_ - 1) r.emplace_back(p.x, p.y + 1, p.layer);
+    if (p.x > 0)           r.emplace_back(p.x - 1, p.y, p.layer);
+    if (p.x < width_ - 1)  r.emplace_back(p.x + 1, p.y, p.layer);
+    if (p.layer + 1 < layers_) r.emplace_back(p.x, p.y, p.layer + 1);
+    if (p.layer > 0)           r.emplace_back(p.x, p.y, p.layer - 1);
+    return r;
+}
+
+std::vector<Point> Grid::getNeighbors(Point p, int net_id) const {
+    std::vector<Point> r;
+    r.reserve(6);
+    for (const Point& n : getAllNeighbors(p))
+        if (isPassable(n, net_id)) r.push_back(n);
+    return r;
+}
+
 void Grid::print(const std::vector<Point>& marked_points) const {
-    // Создаём множество отмеченных точек для быстрого поиска
-    std::vector<Point> marked = marked_points;
-    
-    std::cout << "\nGrid (" << width_ << "x" << height_ << "):\n";
-    
-    // Верхняя граница
-    std::cout << "  ";
-    for (int x = 0; x < width_; ++x) {
-        std::cout << "--";
-    }
-    std::cout << "-\n";
-    
-    // Вывод строк
     for (int y = 0; y < height_; ++y) {
-        std::cout << std::setw(2) << y << "|";
         for (int x = 0; x < width_; ++x) {
-            Point p(x, y);
-            
-            // Проверяем, отмечена ли точка
-            bool is_marked = std::find(marked.begin(), marked.end(), p) != marked.end();
-            
-            if (is_marked) {
-                std::cout << "* ";
-            } else if (data_[y][x] == 1) {
-                std::cout << "# ";
-            } else {
-                std::cout << ". ";
-            }
+            Point p(x, y, 0);
+            bool m = false;
+            for (const auto& q : marked_points) if (q == p) { m = true; break; }
+            char c = m ? '*' : (isPassable(p) ? '.' : '#');
+            std::cout << c << ' ';
         }
-        std::cout << "|\n";
-    }
-    
-    // Нижняя граница
-    std::cout << "  ";
-    for (int x = 0; x < width_; ++x) {
-        std::cout << "--";
-    }
-    std::cout << "-\n";
-    
-    // Номера столбцов (для маленьких сеток)
-    if (width_ <= 20) {
-        std::cout << "  ";
-        for (int x = 0; x < width_; ++x) {
-            std::cout << x % 10 << " ";
-        }
-        std::cout << "\n";
+        std::cout << '\n';
     }
 }
-

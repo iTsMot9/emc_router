@@ -1,0 +1,2468 @@
+{
+  "board": {
+    "thickness_mm": 1.59112,
+    "copper_layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "origin_mm": [
+      108.5011,
+      127.5036
+    ]
+  },
+  "edge_cuts": [
+    {
+      "type": "line",
+      "x1_mm": 108.5011,
+      "y1_mm": 82.5036,
+      "x2_mm": 188.5011,
+      "y2_mm": 82.5036,
+      "layer": "Edge.Cuts"
+    },
+    {
+      "type": "line",
+      "x1_mm": 108.5011,
+      "y1_mm": 127.5036,
+      "x2_mm": 108.5011,
+      "y2_mm": 82.5036,
+      "layer": "Edge.Cuts"
+    },
+    {
+      "type": "line",
+      "x1_mm": 188.5011,
+      "y1_mm": 82.5036,
+      "x2_mm": 188.5011,
+      "y2_mm": 127.5036,
+      "layer": "Edge.Cuts"
+    },
+    {
+      "type": "line",
+      "x1_mm": 188.5011,
+      "y1_mm": 127.5036,
+      "x2_mm": 108.5011,
+      "y2_mm": 127.5036,
+      "layer": "Edge.Cuts"
+    }
+  ],
+  "footprints": [
+    {
+      "ref": "",
+      "value": "",
+      "x_mm": 183.5011,
+      "y_mm": 122.5036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "",
+          "type": "np_thru_hole",
+          "shape": "circle",
+          "x_mm": 183.5011,
+          "y_mm": 122.5036,
+          "width_mm": 3.2,
+          "height_mm": 3.2,
+          "drill_mm": 3.2,
+          "net": null,
+          "footprint_ref": "",
+          "id": "."
+        }
+      ],
+      "lines": []
+    },
+    {
+      "ref": "XS1",
+      "value": "Connector 2pin 5mm",
+      "x_mm": 116.0011,
+      "y_mm": 110.0036,
+      "angle": -90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 116.0011,
+          "y_mm": 110.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_1",
+          "footprint_ref": "XS1",
+          "id": "XS1.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 116.0011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "GND",
+          "footprint_ref": "XS1",
+          "id": "XS1.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": -3.5,
+          "y1_mm": 3.5,
+          "x2_mm": -3.5,
+          "y2_mm": -4.875,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 7.8,
+          "y1_mm": 3.5,
+          "x2_mm": -3.5,
+          "y2_mm": 3.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 7.8,
+          "y1_mm": 3.5,
+          "x2_mm": 7.8,
+          "y2_mm": -4.875,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 0.0,
+          "y1_mm": -1.4,
+          "x2_mm": 0.0,
+          "y2_mm": -3.4,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 1.0,
+          "y1_mm": -2.4,
+          "x2_mm": -1.0,
+          "y2_mm": -2.4,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": -4.875,
+          "x2_mm": -3.5,
+          "y2_mm": -4.875,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 7.8,
+          "y1_mm": -4.875,
+          "x2_mm": -3.0,
+          "y2_mm": -4.875,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.3,
+          "y1_mm": 3.3,
+          "x2_mm": -3.3,
+          "y2_mm": -4.65,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 7.6,
+          "y1_mm": 3.3,
+          "x2_mm": -3.3,
+          "y2_mm": 3.3,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 7.6,
+          "y1_mm": 3.3,
+          "x2_mm": 7.6,
+          "y2_mm": -4.60001,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 7.6,
+          "y1_mm": -4.60001,
+          "x2_mm": 7.55,
+          "y2_mm": -4.65,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 7.55,
+          "y1_mm": -4.65,
+          "x2_mm": -3.3,
+          "y2_mm": -4.65,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VT2",
+      "value": "Transistor bipolar pnp",
+      "x_mm": 148.5011,
+      "y_mm": 90.0036,
+      "angle": -90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 148.5011,
+          "y_mm": 90.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR3_2",
+          "footprint_ref": "VT2",
+          "id": "VT2.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 148.5011,
+          "y_mm": 92.40360000000001,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_2",
+          "footprint_ref": "VT2",
+          "id": "VT2.2"
+        },
+        {
+          "number": "3",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 148.5011,
+          "y_mm": 87.6036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD1_2",
+          "footprint_ref": "VT2",
+          "id": "VT2.3"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": -3.5,
+          "y1_mm": 1.4,
+          "x2_mm": -3.9,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.5,
+          "y1_mm": 1.4,
+          "x2_mm": -3.5,
+          "y2_mm": 1.4,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.5,
+          "y1_mm": 1.4,
+          "x2_mm": 3.9,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.9,
+          "y1_mm": 1.0,
+          "x2_mm": -3.9,
+          "y2_mm": -1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": 1.0,
+          "x2_mm": 3.9,
+          "y2_mm": -1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": -1.3,
+          "x2_mm": -3.9,
+          "y2_mm": -1.3,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": -1.5,
+          "x2_mm": -3.9,
+          "y2_mm": -1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.9,
+          "y1_mm": 1.4,
+          "x2_mm": -3.9,
+          "y2_mm": -1.5,
+          "layer": "User.13"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": 1.4,
+          "x2_mm": -3.9,
+          "y2_mm": 1.4,
+          "layer": "User.13"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": 1.4,
+          "x2_mm": 3.9,
+          "y2_mm": -1.5,
+          "layer": "User.13"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": -1.3,
+          "x2_mm": -3.9,
+          "y2_mm": -1.3,
+          "layer": "User.13"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": -1.4,
+          "x2_mm": -3.9,
+          "y2_mm": -1.4,
+          "layer": "User.13"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": -1.5,
+          "x2_mm": -3.9,
+          "y2_mm": -1.5,
+          "layer": "User.13"
+        },
+        {
+          "x1_mm": -3.9,
+          "y1_mm": 1.4,
+          "x2_mm": -3.9,
+          "y2_mm": -1.4,
+          "layer": "User.15"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": 1.4,
+          "x2_mm": -3.9,
+          "y2_mm": 1.4,
+          "layer": "User.15"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": 1.4,
+          "x2_mm": 3.9,
+          "y2_mm": -1.4,
+          "layer": "User.15"
+        },
+        {
+          "x1_mm": 0.0,
+          "y1_mm": 0.75,
+          "x2_mm": 0.0,
+          "y2_mm": -0.75,
+          "layer": "User.15"
+        },
+        {
+          "x1_mm": 0.75,
+          "y1_mm": 0.0,
+          "x2_mm": -0.75,
+          "y2_mm": 0.0,
+          "layer": "User.15"
+        },
+        {
+          "x1_mm": 3.9,
+          "y1_mm": -1.4,
+          "x2_mm": -3.9,
+          "y2_mm": -1.4,
+          "layer": "User.15"
+        }
+      ]
+    },
+    {
+      "ref": "VD4",
+      "value": "Diod",
+      "x_mm": 153.5011,
+      "y_mm": 120.0036,
+      "angle": 180.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 153.5011,
+          "y_mm": 120.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "GND",
+          "footprint_ref": "VD4",
+          "id": "VD4.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 143.5011,
+          "y_mm": 120.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD3_2",
+          "footprint_ref": "VD4",
+          "id": "VD4.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 8.5,
+          "y1_mm": 0.0,
+          "x2_mm": 5.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.25,
+          "y1_mm": -1.0,
+          "x2_mm": 5.25,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.0,
+          "y1_mm": 0.0,
+          "x2_mm": 4.0,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.0,
+          "y1_mm": 0.0,
+          "x2_mm": 4.0,
+          "y2_mm": -1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 0.5,
+          "x2_mm": 4.0,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 0.0,
+          "x2_mm": 1.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": -0.5,
+          "x2_mm": 4.0,
+          "y2_mm": 0.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": -1.0,
+          "x2_mm": 4.0,
+          "y2_mm": -0.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": 1.5,
+          "x2_mm": -1.25,
+          "y2_mm": 1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": -1.5,
+          "x2_mm": 11.0,
+          "y2_mm": 1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": -1.5,
+          "x2_mm": -1.25,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.5,
+          "x2_mm": -1.25,
+          "y2_mm": 1.5,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VD3",
+      "value": "Diod",
+      "x_mm": 133.5011,
+      "y_mm": 115.0036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 133.5011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD2_2",
+          "footprint_ref": "VD3",
+          "id": "VD3.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 143.5011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD3_2",
+          "footprint_ref": "VD3",
+          "id": "VD3.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 1.25,
+          "y1_mm": 0.0,
+          "x2_mm": 4.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": -1.0,
+          "x2_mm": 5.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": -0.5,
+          "x2_mm": 4.0,
+          "y2_mm": -1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 0.5,
+          "x2_mm": 4.0,
+          "y2_mm": -0.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 1.0,
+          "x2_mm": 4.0,
+          "y2_mm": 0.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 1.0,
+          "x2_mm": 5.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.25,
+          "y1_mm": 0.0,
+          "x2_mm": 8.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.25,
+          "y1_mm": 1.0,
+          "x2_mm": 5.25,
+          "y2_mm": -1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.5,
+          "x2_mm": 11.0,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 1.5,
+          "x2_mm": -1.25,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 1.5,
+          "x2_mm": 11.0,
+          "y2_mm": 1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": 1.5,
+          "x2_mm": 11.0,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "value": "Resistor 0.5W",
+      "x_mm": 131.0011,
+      "y_mm": 97.5036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 131.0011,
+          "y_mm": 97.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_1",
+          "footprint_ref": "R1",
+          "id": "R1.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 143.5011,
+          "y_mm": 97.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_2",
+          "footprint_ref": "R1",
+          "id": "R1.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 1.25,
+          "y1_mm": 0.0,
+          "x2_mm": 2.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": -1.25,
+          "x2_mm": 10.25,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.03125,
+          "x2_mm": 2.5,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 0.03125,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 3.0,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 10.25,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -0.375,
+          "x2_mm": 10.25,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.0,
+          "x2_mm": 11.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.375,
+          "x2_mm": 10.25,
+          "y2_mm": -0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 1.25,
+          "x2_mm": 10.25,
+          "y2_mm": 0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.25,
+          "x2_mm": 14.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.75,
+          "x2_mm": -1.25,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -2.0,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.25,
+          "x2_mm": 14.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -0.625,
+          "x2_mm": 14.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 0.625,
+          "x2_mm": 14.0,
+          "y2_mm": -0.625,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 2.25,
+          "x2_mm": 14.0,
+          "y2_mm": 0.625,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "value": "Resistor 0.5W",
+      "x_mm": 133.5011,
+      "y_mm": 105.0036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 133.5011,
+          "y_mm": 105.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_1",
+          "footprint_ref": "R2",
+          "id": "R2.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 146.0011,
+          "y_mm": 105.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_2",
+          "footprint_ref": "R2",
+          "id": "R2.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 1.25,
+          "y1_mm": 0.0,
+          "x2_mm": 2.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": -1.25,
+          "x2_mm": 10.25,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.03125,
+          "x2_mm": 2.5,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 0.03125,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 3.0,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 10.25,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -0.375,
+          "x2_mm": 10.25,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.0,
+          "x2_mm": 11.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.375,
+          "x2_mm": 10.25,
+          "y2_mm": -0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 1.25,
+          "x2_mm": 10.25,
+          "y2_mm": 0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.25,
+          "x2_mm": 14.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.75,
+          "x2_mm": -1.25,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -2.0,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.25,
+          "x2_mm": 14.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -0.625,
+          "x2_mm": 14.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 0.625,
+          "x2_mm": 14.0,
+          "y2_mm": -0.625,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 2.25,
+          "x2_mm": 14.0,
+          "y2_mm": 0.625,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "",
+      "value": "",
+      "x_mm": 183.5011,
+      "y_mm": 87.5036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "",
+          "type": "np_thru_hole",
+          "shape": "circle",
+          "x_mm": 183.5011,
+          "y_mm": 87.5036,
+          "width_mm": 3.2,
+          "height_mm": 3.2,
+          "drill_mm": 3.2,
+          "net": null,
+          "footprint_ref": "",
+          "id": "."
+        }
+      ],
+      "lines": []
+    },
+    {
+      "ref": "R5",
+      "value": "Resistor 1W",
+      "x_mm": 178.5011,
+      "y_mm": 90.0036,
+      "angle": -90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 178.5011,
+          "y_mm": 90.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR5_1",
+          "footprint_ref": "R5",
+          "id": "R5.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 178.5011,
+          "y_mm": 105.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR5_2",
+          "footprint_ref": "R5",
+          "id": "R5.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 1.25,
+          "x2_mm": 4.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 1.25,
+          "x2_mm": 4.0,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.5,
+          "y1_mm": 1.25,
+          "x2_mm": 4.0,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.5,
+          "y1_mm": 1.25,
+          "x2_mm": 10.5,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 0.0,
+          "x2_mm": 1.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 13.25,
+          "y1_mm": 0.0,
+          "x2_mm": 10.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.5,
+          "y1_mm": -1.25,
+          "x2_mm": 4.0,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -2.0,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 15.75,
+          "y1_mm": 2.25,
+          "x2_mm": -1.25,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 15.75,
+          "y1_mm": 2.25,
+          "x2_mm": 15.75,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.75,
+          "x2_mm": -1.25,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 15.75,
+          "y1_mm": -2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VT3",
+      "value": "Transistor bipolar npn",
+      "x_mm": 150.2511,
+      "y_mm": 98.0036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 148.5011,
+          "y_mm": 97.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_2",
+          "footprint_ref": "VT3",
+          "id": "VT3.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 150.2511,
+          "y_mm": 99.02860000000001,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD3_2",
+          "footprint_ref": "VT3",
+          "id": "VT3.2"
+        },
+        {
+          "number": "3",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 152.0011,
+          "y_mm": 97.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR5_2",
+          "footprint_ref": "VT3",
+          "id": "VT3.3"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": -2.37492,
+          "y1_mm": -1.89994,
+          "x2_mm": 2.37492,
+          "y2_mm": -1.89994,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": -2.25,
+          "x2_mm": -2.75,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": 2.25,
+          "x2_mm": -3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": 2.25,
+          "x2_mm": 3.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -2.75,
+          "y1_mm": -2.25,
+          "x2_mm": 3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 3.0,
+          "y1_mm": 2.25,
+          "x2_mm": 3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "R4",
+      "value": "Resistor 0.5W",
+      "x_mm": 171.0011,
+      "y_mm": 115.0036,
+      "angle": 180.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 171.0011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "GND",
+          "footprint_ref": "R4",
+          "id": "R4.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 158.5011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR3_1",
+          "footprint_ref": "R4",
+          "id": "R4.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 11.5,
+          "y1_mm": 0.0,
+          "x2_mm": 10.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.375,
+          "x2_mm": 10.25,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -0.375,
+          "x2_mm": 10.25,
+          "y2_mm": 0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -1.25,
+          "x2_mm": 10.25,
+          "y2_mm": -0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -1.25,
+          "x2_mm": 2.5,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.0,
+          "y1_mm": 1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.03125,
+          "x2_mm": 2.5,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.0,
+          "x2_mm": 2.5,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.0,
+          "x2_mm": 1.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": -1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 0.03125,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 2.25,
+          "x2_mm": -1.25,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 0.625,
+          "x2_mm": 14.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -0.625,
+          "x2_mm": 14.0,
+          "y2_mm": 0.625,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -2.25,
+          "x2_mm": 14.0,
+          "y2_mm": -0.625,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.0,
+          "x2_mm": -1.25,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -1.75,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VT1",
+      "value": "Transisor pn n-channel",
+      "x_mm": 126.5011,
+      "y_mm": 99.2536,
+      "angle": 90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 126.0011,
+          "y_mm": 101.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_2",
+          "footprint_ref": "VT1",
+          "id": "VT1.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 127.5261,
+          "y_mm": 99.2536,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_1",
+          "footprint_ref": "VT1",
+          "id": "VT1.2"
+        },
+        {
+          "number": "3",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 126.0011,
+          "y_mm": 97.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_1",
+          "footprint_ref": "VT1",
+          "id": "VT1.3"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": -2.37492,
+          "y1_mm": -1.89993,
+          "x2_mm": 2.37492,
+          "y2_mm": -1.89993,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 3.0,
+          "y1_mm": -2.25,
+          "x2_mm": 3.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -2.75,
+          "y1_mm": -2.25,
+          "x2_mm": 3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": -2.25,
+          "x2_mm": -2.75,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": -2.25,
+          "x2_mm": -3.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": 2.25,
+          "x2_mm": 3.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VD5",
+      "value": "Diod",
+      "x_mm": 158.5011,
+      "y_mm": 90.0036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 158.5011,
+          "y_mm": 90.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR3_2",
+          "footprint_ref": "VD5",
+          "id": "VD5.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 173.5011,
+          "y_mm": 90.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR5_1",
+          "footprint_ref": "VD5",
+          "id": "VD5.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 1.5,
+          "y1_mm": 0.0,
+          "x2_mm": 6.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": -2.0,
+          "x2_mm": 8.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": -1.5,
+          "x2_mm": 6.25,
+          "y2_mm": -2.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": 1.5,
+          "x2_mm": 6.25,
+          "y2_mm": -1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": 2.0,
+          "x2_mm": 6.25,
+          "y2_mm": 1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": 2.0,
+          "x2_mm": 8.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 8.5,
+          "y1_mm": 0.0,
+          "x2_mm": 14.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 8.5,
+          "y1_mm": 1.75,
+          "x2_mm": 8.5,
+          "y2_mm": -1.75,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.75,
+          "x2_mm": 16.75,
+          "y2_mm": -2.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.75,
+          "x2_mm": -1.25,
+          "y2_mm": -2.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.75,
+          "x2_mm": 16.75,
+          "y2_mm": 2.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 16.75,
+          "y1_mm": 2.75,
+          "x2_mm": 16.75,
+          "y2_mm": -2.75,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "XS2",
+      "value": "Connector 2pin 5mm",
+      "x_mm": 181.0011,
+      "y_mm": 115.0036,
+      "angle": 90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 181.0011,
+          "y_mm": 110.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR5_2",
+          "footprint_ref": "XS2",
+          "id": "XS2.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 181.0011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "GND",
+          "footprint_ref": "XS2",
+          "id": "XS2.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 7.8,
+          "y1_mm": -4.875,
+          "x2_mm": 7.8,
+          "y2_mm": 3.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": -4.875,
+          "x2_mm": 7.8,
+          "y2_mm": -4.875,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.5,
+          "y1_mm": -4.875,
+          "x2_mm": -3.0,
+          "y2_mm": -4.875,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.5,
+          "y1_mm": -4.875,
+          "x2_mm": -3.5,
+          "y2_mm": 3.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 0.0,
+          "y1_mm": -3.4,
+          "x2_mm": 0.0,
+          "y2_mm": -1.4,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.0,
+          "y1_mm": -2.4,
+          "x2_mm": 1.0,
+          "y2_mm": -2.4,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.5,
+          "y1_mm": 3.5,
+          "x2_mm": 7.8,
+          "y2_mm": 3.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 7.55,
+          "y1_mm": -4.65,
+          "x2_mm": 7.6,
+          "y2_mm": -4.6,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.3,
+          "y1_mm": -4.65,
+          "x2_mm": 7.55,
+          "y2_mm": -4.65,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.3,
+          "y1_mm": -4.65,
+          "x2_mm": -3.3,
+          "y2_mm": 3.3,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 7.6,
+          "y1_mm": -4.6,
+          "x2_mm": 7.6,
+          "y2_mm": 3.3,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.3,
+          "y1_mm": 3.3,
+          "x2_mm": 7.6,
+          "y2_mm": 3.3,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "С1",
+      "value": "Capasitor",
+      "x_mm": 151.0011,
+      "y_mm": 110.0036,
+      "angle": 90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 151.0011,
+          "y_mm": 110.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "GND",
+          "footprint_ref": "С1",
+          "id": "С1.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 151.0011,
+          "y_mm": 105.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_2",
+          "footprint_ref": "С1",
+          "id": "С1.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 2.75,
+          "y1_mm": -1.0,
+          "x2_mm": 2.75,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.25,
+          "y1_mm": -1.0,
+          "x2_mm": 2.25,
+          "y2_mm": 1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.75,
+          "y1_mm": 0.0,
+          "x2_mm": 3.75,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 1.25,
+          "y1_mm": 0.0,
+          "x2_mm": 2.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": -1.25,
+          "x2_mm": 6.25,
+          "y2_mm": 1.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.25,
+          "x2_mm": 6.25,
+          "y2_mm": -1.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.25,
+          "x2_mm": -1.25,
+          "y2_mm": -0.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -1.0,
+          "x2_mm": -1.25,
+          "y2_mm": 1.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 1.25,
+          "x2_mm": 6.25,
+          "y2_mm": 1.25,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VD2",
+      "value": "Diod",
+      "x_mm": 128.5011,
+      "y_mm": 105.0036,
+      "angle": -90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 128.5011,
+          "y_mm": 105.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_1",
+          "footprint_ref": "VD2",
+          "id": "VD2.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 128.5011,
+          "y_mm": 115.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD2_2",
+          "footprint_ref": "VD2",
+          "id": "VD2.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 1.0,
+          "x2_mm": 4.0,
+          "y2_mm": 0.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 1.0,
+          "x2_mm": 5.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.25,
+          "y1_mm": 1.0,
+          "x2_mm": 5.25,
+          "y2_mm": -1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 0.5,
+          "x2_mm": 4.0,
+          "y2_mm": -0.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": 0.0,
+          "x2_mm": 1.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 5.0,
+          "y1_mm": 0.0,
+          "x2_mm": 4.0,
+          "y2_mm": -1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 8.5,
+          "y1_mm": 0.0,
+          "x2_mm": 5.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 4.0,
+          "y1_mm": -0.5,
+          "x2_mm": 4.0,
+          "y2_mm": -1.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 1.5,
+          "x2_mm": -1.25,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": 1.5,
+          "x2_mm": -1.25,
+          "y2_mm": 1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": 1.5,
+          "x2_mm": 11.0,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 11.0,
+          "y1_mm": -1.5,
+          "x2_mm": -1.25,
+          "y2_mm": -1.5,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "value": "Resistor 0.5W",
+      "x_mm": 158.5011,
+      "y_mm": 107.5036,
+      "angle": 90.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 158.5011,
+          "y_mm": 107.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR3_1",
+          "footprint_ref": "R3",
+          "id": "R3.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 158.5011,
+          "y_mm": 95.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR3_2",
+          "footprint_ref": "R3",
+          "id": "R3.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -1.25,
+          "x2_mm": 10.25,
+          "y2_mm": -0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": -1.25,
+          "x2_mm": 10.25,
+          "y2_mm": -1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": -1.25,
+          "x2_mm": 2.5,
+          "y2_mm": 0.03125,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": -0.375,
+          "x2_mm": 10.25,
+          "y2_mm": 0.375,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.0,
+          "x2_mm": 11.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.0,
+          "x2_mm": 2.5,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 1.25,
+          "y1_mm": 0.0,
+          "x2_mm": 2.5,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 0.03125,
+          "x2_mm": 2.5,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 10.25,
+          "y1_mm": 0.375,
+          "x2_mm": 10.25,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 10.25,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 2.5,
+          "y1_mm": 1.25,
+          "x2_mm": 3.0,
+          "y2_mm": 1.25,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -2.25,
+          "x2_mm": 14.0,
+          "y2_mm": -0.625,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.25,
+          "x2_mm": 14.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.25,
+          "x2_mm": -1.25,
+          "y2_mm": -1.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.0,
+          "x2_mm": -1.25,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": -0.625,
+          "x2_mm": 14.0,
+          "y2_mm": 0.625,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 14.0,
+          "y1_mm": 0.625,
+          "x2_mm": 14.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.25,
+          "x2_mm": 14.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "",
+      "value": "",
+      "x_mm": 113.5011,
+      "y_mm": 87.5036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "",
+          "type": "np_thru_hole",
+          "shape": "circle",
+          "x_mm": 113.5011,
+          "y_mm": 87.5036,
+          "width_mm": 3.2,
+          "height_mm": 3.2,
+          "drill_mm": 3.2,
+          "net": null,
+          "footprint_ref": "",
+          "id": "."
+        }
+      ],
+      "lines": []
+    },
+    {
+      "ref": "",
+      "value": "",
+      "x_mm": 113.5011,
+      "y_mm": 122.5036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "",
+          "type": "np_thru_hole",
+          "shape": "circle",
+          "x_mm": 113.5011,
+          "y_mm": 122.5036,
+          "width_mm": 3.2,
+          "height_mm": 3.2,
+          "drill_mm": 3.2,
+          "net": null,
+          "footprint_ref": "",
+          "id": "."
+        }
+      ],
+      "lines": []
+    },
+    {
+      "ref": "VT4",
+      "value": "Transistor bipolar npn",
+      "x_mm": 168.5011,
+      "y_mm": 100.0036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 166.7511,
+          "y_mm": 99.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR2_2",
+          "footprint_ref": "VT4",
+          "id": "VT4.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 168.5011,
+          "y_mm": 101.02860000000001,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR3_1",
+          "footprint_ref": "VT4",
+          "id": "VT4.2"
+        },
+        {
+          "number": "3",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 170.2511,
+          "y_mm": 99.5036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR5_2",
+          "footprint_ref": "VT4",
+          "id": "VT4.3"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": -2.37492,
+          "y1_mm": -1.89993,
+          "x2_mm": 2.37492,
+          "y2_mm": -1.89993,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": -2.25,
+          "x2_mm": -2.75,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": 2.25,
+          "x2_mm": -3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -3.0,
+          "y1_mm": 2.25,
+          "x2_mm": 3.0,
+          "y2_mm": 2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -2.75,
+          "y1_mm": -2.25,
+          "x2_mm": 3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 3.0,
+          "y1_mm": 2.25,
+          "x2_mm": 3.0,
+          "y2_mm": -2.25,
+          "layer": "User.1"
+        }
+      ]
+    },
+    {
+      "ref": "VD1",
+      "value": "Diod",
+      "x_mm": 126.0011,
+      "y_mm": 90.0036,
+      "angle": 0.0,
+      "pads": [
+        {
+          "number": "1",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 126.0011,
+          "y_mm": 90.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetR1_1",
+          "footprint_ref": "VD1",
+          "id": "VD1.1"
+        },
+        {
+          "number": "2",
+          "type": "thru_hole",
+          "shape": "circle",
+          "x_mm": 141.0011,
+          "y_mm": 90.0036,
+          "width_mm": 1.8,
+          "height_mm": 1.8,
+          "drill_mm": 1.0,
+          "net": "NetVD1_2",
+          "footprint_ref": "VD1",
+          "id": "VD1.2"
+        }
+      ],
+      "lines": [
+        {
+          "x1_mm": 1.5,
+          "y1_mm": 0.0,
+          "x2_mm": 6.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": -2.0,
+          "x2_mm": 8.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": -1.5,
+          "x2_mm": 6.25,
+          "y2_mm": -2.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": 1.5,
+          "x2_mm": 6.25,
+          "y2_mm": -1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": 2.0,
+          "x2_mm": 6.25,
+          "y2_mm": 1.5,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 6.25,
+          "y1_mm": 2.0,
+          "x2_mm": 8.25,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 8.5,
+          "y1_mm": 0.0,
+          "x2_mm": 14.0,
+          "y2_mm": 0.0,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": 8.5,
+          "y1_mm": 1.75,
+          "x2_mm": 8.5,
+          "y2_mm": -1.75,
+          "layer": "F.SilkS"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": -2.75,
+          "x2_mm": 16.75,
+          "y2_mm": -2.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.75,
+          "x2_mm": -1.25,
+          "y2_mm": -2.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": -1.25,
+          "y1_mm": 2.75,
+          "x2_mm": 16.75,
+          "y2_mm": 2.75,
+          "layer": "User.1"
+        },
+        {
+          "x1_mm": 16.75,
+          "y1_mm": 2.75,
+          "x2_mm": 16.75,
+          "y2_mm": -2.75,
+          "layer": "User.1"
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "NetR1_1",
+      "pad_ids": [
+        "XS1.1",
+        "R1.1",
+        "VT1.3",
+        "VD1.1"
+      ]
+    },
+    {
+      "name": "GND",
+      "pad_ids": [
+        "XS1.2",
+        "VD4.1",
+        "R4.1",
+        "XS2.2",
+        "С1.1"
+      ]
+    },
+    {
+      "name": "NetR3_2",
+      "pad_ids": [
+        "VT2.1",
+        "VD5.1",
+        "R3.2"
+      ]
+    },
+    {
+      "name": "NetR1_2",
+      "pad_ids": [
+        "VT2.2",
+        "R1.2",
+        "VT3.1"
+      ]
+    },
+    {
+      "name": "NetVD1_2",
+      "pad_ids": [
+        "VT2.3",
+        "VD1.2"
+      ]
+    },
+    {
+      "name": "NetVD3_2",
+      "pad_ids": [
+        "VD4.2",
+        "VD3.2",
+        "VT3.2"
+      ]
+    },
+    {
+      "name": "NetVD2_2",
+      "pad_ids": [
+        "VD3.1",
+        "VD2.2"
+      ]
+    },
+    {
+      "name": "NetR2_1",
+      "pad_ids": [
+        "R2.1",
+        "VT1.2",
+        "VD2.1"
+      ]
+    },
+    {
+      "name": "NetR2_2",
+      "pad_ids": [
+        "R2.2",
+        "VT1.1",
+        "С1.2",
+        "VT4.1"
+      ]
+    },
+    {
+      "name": "NetR5_1",
+      "pad_ids": [
+        "R5.1",
+        "VD5.2"
+      ]
+    },
+    {
+      "name": "NetR5_2",
+      "pad_ids": [
+        "R5.2",
+        "VT3.3",
+        "XS2.1",
+        "VT4.3"
+      ]
+    },
+    {
+      "name": "NetR3_1",
+      "pad_ids": [
+        "R4.2",
+        "R3.1",
+        "VT4.2"
+      ]
+    }
+  ],
+  "existing_segments": [
+    {
+      "x1_mm": 149.89932,
+      "y1_mm": 99.0286,
+      "x2_mm": 150.2511,
+      "y2_mm": 99.0286,
+      "width_mm": 0.5,
+      "layer": "B.Cu",
+      "net": "NetVD3_2"
+    },
+    {
+      "x1_mm": 143.5011,
+      "y1_mm": 120.0036,
+      "x2_mm": 143.5011,
+      "y2_mm": 120.0036,
+      "width_mm": 0.5,
+      "layer": "B.Cu",
+      "net": "NetVD3_2"
+    },
+    {
+      "x1_mm": 148.4011,
+      "y1_mm": 87.5036,
+      "x2_mm": 148.5011,
+      "y2_mm": 87.6036,
+      "width_mm": 0.5,
+      "layer": "B.Cu",
+      "net": "NetVD1_2"
+    },
+    {
+      "x1_mm": 148.5011,
+      "y1_mm": 90.0036,
+      "x2_mm": 148.5011,
+      "y2_mm": 90.0036,
+      "width_mm": 0.5,
+      "layer": "B.Cu",
+      "net": "NetR3_2"
+    }
+  ],
+  "existing_vias": [],
+  "existing_zones": [],
+  "bbox_mm": {
+    "x_min_mm": 108.5011,
+    "x_max_mm": 188.5011,
+    "y_min_mm": 82.5036,
+    "y_max_mm": 127.5036,
+    "width_mm": 80.00000000000001,
+    "height_mm": 45.0
+  }
+}

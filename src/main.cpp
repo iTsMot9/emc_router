@@ -1,209 +1,147 @@
 #include <iostream>
-#include <iomanip>
-#include <algorithm>
+#include <chrono>
+#include <fstream>
+#include <string>
+#include <nlohmann/json.hpp>
+
 #include "types.h"
-#include <set>
 #include "grid.h"
 #include "astar.h"
-#include "io.h"
+#include "net.h"
+#include "router.h"
+#include "parallel_router.h"
+#include "result_json.h"
+#include "emc_model.h"
+#include "config.h"
 
-/**
- * @brief Вывод сетки с путём в консоль
- */
-void printGridWithPath(const Grid& grid, const std::vector<Point>& path, 
-                       Point start, Point goal,
-                       const std::vector<Point>& explored = {}) {
-    std::cout << "\nGrid with path:\n";
-    
-    // Множества для быстрого поиска
-    std::set<Point> path_set(path.begin(), path.end());
-    std::set<Point> explored_set(explored.begin(), explored.end());
-    
-    // Верхняя граница
-    std::cout << "  ";
-    for (int x = 0; x < grid.getWidth(); ++x) {
-        std::cout << "--";
-    }
-    std::cout << "-\n";
-    
-    // Вывод строк
-    for (int y = 0; y < grid.getHeight(); ++y) {
-        std::cout << std::setw(2) << y << "|";
-        for (int x = 0; x < grid.getWidth(); ++x) {
-            Point p(x, y);
-            
-            if (p == start) {
-                std::cout << "S ";
-            } else if (p == goal) {
-                std::cout << "G ";
-            } else if (path_set.count(p) > 0) {
-                std::cout << "* ";
-            } else if (explored_set.count(p) > 0) {
-                std::cout << "o ";
-            } else if (!grid.isPassable(p)) {
-                std::cout << "# ";
-            } else {
-                std::cout << ". ";
-            }
-        }
-        std::cout << "|\n";
-    }
-    
-    // Нижняя граница
-    std::cout << "  ";
-    for (int x = 0; x < grid.getWidth(); ++x) {
-        std::cout << "--";
-    }
-    std::cout << "-\n";
-    
-    // Номера столбцов
-    if (grid.getWidth() <= 25) {
-        std::cout << "  ";
-        for (int x = 0; x < grid.getWidth(); ++x) {
-            std::cout << (x % 10) << " ";
-        }
-        std::cout << "\n";
-    }
-    
-    std::cout << "\nLegend: S=Start, G=Goal, *=Path, o=Explored, #=Obstacle, .=Free\n";
-}
+using json = nlohmann::json;
 
-/**
- * @brief Выполнение трассировки для заданной конфигурации
- */
-void runPathfinding(const std::string& name, const BoardConfig& config,
-                    const std::string& result_file = "",
-                    const std::string& viz_file = "") {
-    std::cout << "\n" << std::string(60, '=') << "\n";
-    std::cout << name << "\n";
-    std::cout << std::string(60, '=') << "\n";
-    std::cout << "Grid: " << config.width << "x" << config.height << "\n";
-    std::cout << "Start: (" << config.start.x << "," << config.start.y << ")\n";
-    std::cout << "Goal:  (" << config.goal.x << "," << config.goal.y << ")\n";
-    std::cout << "Obstacles: " << config.obstacles.size() << "\n";
+int main(int argc, char** argv) {
+    CliOptions cli;
+    std::string error;
+    int rc = parseCli(argc, argv, cli, error);
+    if (rc == 2) { printHelp(argv[0]); return 0; }
+    if (rc != 0) { std::cerr << "CLI error: " << error << "\n"; return 1; }
 
-    // Создаём сетку
-    Grid grid(config.width, config.height);
-    for (const auto& obs : config.obstacles) {
-        if (grid.isInBounds(obs)) {
-            grid.setObstacle(obs);
-        } else {
-            std::cerr << "Warning: obstacle (" << obs.x << "," << obs.y 
-                      << ") is out of bounds, skipping\n";
-        }
-    }
+    std::string input_file  = "data/router/router_input.json";
+    std::string output_file = "data/router/output.result.json";
+    std::string config_file = "data/emc_config.json";
+    if (!cli.input_file.empty())  input_file  = cli.input_file;
+    if (!cli.output_file.empty()) output_file = cli.output_file;
+    if (!cli.config_file.empty()) config_file = cli.config_file;
 
-    // Запускаем A*
-    AStar astar(&grid);
-    PathResult result = astar.findPath(config.start, config.goal);
-
-    // Вывод статистики
-    if (result.found) {
-        std::cout << "\n✓ Path found!\n";
-        std::cout << "  Path length:    " << result.path.size() << " points\n";
-        std::cout << "  Total cost:     " << result.total_cost << "\n";
-        std::cout << "  Nodes explored: " << result.nodes_explored << "\n";
-        
-        // Визуализация в консоли
-        printGridWithPath(grid, result.path, config.start, config.goal, 
-                          astar.getExploredNodes());
-    } else {
-        std::cout << "\n✗ Path NOT found!\n";
-        std::cout << "  Nodes explored: " << result.nodes_explored << "\n";
-    }
-
-    // Сохранение результата в файл
-    if (!result_file.empty()) {
-        try {
-            IO::saveResult(result_file, result, config, astar.getExploredNodes());
-        } catch (const std::exception& e) {
-            std::cerr << "Error saving result: " << e.what() << "\n";
-        }
-    }
-
-    // Сохранение визуализации в файл
-    if (!viz_file.empty() && result.found) {
-        try {
-            IO::saveGridVisualization(viz_file, grid, result.path, 
-                                      config.start, config.goal, 
-                                      astar.getExploredNodes());
-        } catch (const std::exception& e) {
-            std::cerr << "Error saving visualization: " << e.what() << "\n";
-        }
-    }
-}
-
-/**
- * @brief Точка входа в программу
- */
-int main(int argc, char* argv[]) {
-    std::cout << "=== EMC Router - Шаг 1.4 ===" << std::endl;
-    std::cout << "Ввод-вывод конфигурации и сохранение результатов\n" << std::endl;
-
-    try {
-        // Тест 1: Загрузка конфигурации из файла
-        std::cout << "Тест 1: Загрузка конфигурации из файла" << std::endl;
-        std::string config_file = "../data/test_wall.cfg";
-        
-        try {
-            BoardConfig loaded_config = IO::loadConfig(config_file);
-            std::cout << "Конфигурация загружена из " << config_file << "\n";
-            runPathfinding("Test 1: Loaded from file", loaded_config,
-                          "../data/test_wall.result",
-                          "../data/test_wall.viz");
-        } catch (const std::exception& e) {
-            std::cerr << "Warning: could not load " << config_file 
-                      << " (" << e.what() << "), using built-in config\n";
-            
-            // Используем встроенную конфигурацию
-            BoardConfig builtin_config = IO::createTestConfigWall();
-            runPathfinding("Test 1: Built-in wall config", builtin_config,
-                          "../data/test_wall.result",
-                          "../data/test_wall.viz");
-        }
-
-        // Тест 2: Встроенная конфигурация "лабиринт"
-        std::cout << "\n\nТест 2: Встроенная конфигурация 'лабиринт'" << std::endl;
-        BoardConfig maze_config = IO::createTestConfigMaze();
-        runPathfinding("Test 2: Maze", maze_config,
-                      "../data/test_maze.result",
-                      "../data/test_maze.viz");
-
-        // Тест 3: Простая конфигурация (пустая сетка)
-        std::cout << "\n\nТест 3: Пустая сетка" << std::endl;
-        BoardConfig empty_config;
-        empty_config.width = 15;
-        empty_config.height = 15;
-        empty_config.start = Point(0, 0);
-        empty_config.goal = Point(14, 14);
-        runPathfinding("Test 3: Empty grid", empty_config,
-                      "../data/test_empty.result",
-                      "../data/test_empty.viz");
-
-        // Тест 4: Недостижимая цель
-        std::cout << "\n\nТест 4: Недостижимая цель" << std::endl;
-        BoardConfig unreachable_config;
-        unreachable_config.width = 10;
-        unreachable_config.height = 10;
-        unreachable_config.start = Point(2, 5);
-        unreachable_config.goal = Point(7, 5);
-        // Полная стена
-        for (int y = 0; y < 10; ++y) {
-            unreachable_config.obstacles.push_back(Point(5, y));
-        }
-        runPathfinding("Test 4: Unreachable goal", unreachable_config,
-                      "../data/test_unreachable.result",
-                      "");  // Визуализацию не сохраняем
-
-        std::cout << "\n" << std::string(60, '=') << "\n";
-        std::cout << "=== Все тесты завершены ===" << std::endl;
-        std::cout << "Результаты сохранены в папку data/\n" << std::endl;
-
-    } catch (const std::exception& e) {
-        std::cerr << "\nКритическая ошибка: " << e.what() << std::endl;
+    RouterParams params;
+    std::string cfg_err;
+    if (params.loadFromFile(config_file, cfg_err)) {
+        std::cout << "Loaded config: " << config_file << "\n";
+    } else if (!cfg_err.empty()) {
+        std::cerr << "Config error: " << cfg_err << "\n";
         return 1;
+    } else if (cli.verbose) {
+        std::cout << "Config not found (" << config_file << "), using defaults.\n";
     }
+
+    if (cli.has_threads)  params.num_threads    = cli.threads;
+    if (cli.has_zones)    params.num_zones      = cli.zones;
+    if (cli.has_lambda2)  params.lambda2        = cli.lambda2;
+    if (cli.has_max_iter) params.max_iterations = cli.max_iter;
+
+    std::ifstream f(input_file);
+    if (!f) { std::cerr << "Error: cannot open " << input_file << "\n"; return 1; }
+    json j; f >> j;
+
+    int w = j["board"]["width"], h = j["board"]["height"], l = j["board"]["layers"];
+    double grid_step_mm = j["board"].value("grid_step_mm", 0.25);
+
+    Grid grid(w, h, l);
+    for (const auto& obs : j["obstacles"]) {
+        Point p(obs[0], obs[1], obs[2]);
+        if (grid.isInBounds(p)) grid.setObstacle(p, -1);
+    }
+
+    // E2/E6: EMCConfig из RouterParams
+    EMCConfig emc_cfg;
+    emc_cfg.L_ref  = params.L_ref;
+    emc_cfg.r_emc  = params.r_emc;
+    emc_cfg.k_c    = params.k_c;
+    emc_cfg.k_type = params.k_type;
+
+    EMCMap emc_map(w, h, l);
+    emc_map.setConfig(emc_cfg);
+
+    AStarConfig acfg;
+    acfg.planar_step_cost = params.planar_step_cost;
+    acfg.via_cost         = params.via_cost;
+    acfg.lambda2          = params.lambda2;
+
+    AStar astar(&grid, acfg);
+    astar.setEMCMap(&emc_map);
+
+    NetManager nm;
+    nm.grid_step_mm = grid_step_mm;   // <-- НОВОЕ
+
+    for (const auto& jnet : j["nets"]) {
+        Net n;
+        n.id = jnet["id"];
+        n.name = jnet["name"];
+        n.priority = jnet["priority"];
+        n.width_mm = jnet.value("width_mm", params.width_signal_mm);
+
+        // E2: класс цепи из JSON
+        if (jnet.contains("net_class") && jnet["net_class"].is_string()) {
+            std::string cs = jnet["net_class"];
+            if (cs == "HF")       n.net_class = NetClass::HF;
+            else if (cs == "PWR") n.net_class = NetClass::PWR;
+            else                  n.net_class = NetClass::LF;
+        }
+
+        for (const auto& jpin : jnet["pins"])
+            n.pins.emplace_back(jpin[0], jpin[1], jpin[2]);
+        if (jnet.contains("clear_cells"))
+            for (const auto& jc : jnet["clear_cells"])
+                n.clear_cells.emplace_back(jc[0], jc[1], jc[2]);
+
+        nm.addNet(n);
+    }
+
+    if (cli.verbose) {
+        std::cout << "Params: lambda2=" << params.lambda2
+                  << " via_cost=" << params.via_cost
+                  << " threads=" << params.num_threads
+                  << " zones=" << params.num_zones
+                  << " max_iter=" << params.max_iterations
+                  << " mode=" << (cli.iterative ? "iterative" : "parallel")
+                  << "\n";
+    }
+
+    auto t0 = std::chrono::high_resolution_clock::now();
+
+    std::vector<RouteResult> results;
+    if (cli.iterative) {
+        Router router(grid, nm, astar, &emc_map);
+        results = router.routeIterative(params.max_iterations, params);
+    } else {
+        ParallelRouter p_router(grid, nm, astar, &emc_map);
+        results = p_router.routeParallel(params.num_threads);
+    }
+
+    auto t1 = std::chrono::high_resolution_clock::now();
+    double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
+
+    int ok = 0, fail = 0;
+    for (const auto& r : results) {
+        if (r.success) ok++; else fail++;
+        std::cout << "  Net " << r.net_id << " ("
+                  << nm.findNet(r.net_id)->name << "): "
+                  << (r.success ? "OK" : "FAIL")
+                  << "  len=" << r.path.size() << "\n";
+    }
+
+    std::cout << "\nTotal Success: " << ok << " / " << results.size() << "\n";
+    std::cout << "Runtime: " << ms << " ms\n";
+
+    ResultJSON::write(output_file, grid, nm, results, ms);
+    std::cout << "Saved: " << output_file << "\n";
 
     return 0;
 }
-

@@ -1,11 +1,5 @@
 file(REMOVE_RECURSE
   "CMakeFiles/emc_router.dir/link.d"
-  "CMakeFiles/emc_router.dir/src/astar.cpp.o"
-  "CMakeFiles/emc_router.dir/src/astar.cpp.o.d"
-  "CMakeFiles/emc_router.dir/src/grid.cpp.o"
-  "CMakeFiles/emc_router.dir/src/grid.cpp.o.d"
-  "CMakeFiles/emc_router.dir/src/io.cpp.o"
-  "CMakeFiles/emc_router.dir/src/io.cpp.o.d"
   "CMakeFiles/emc_router.dir/src/main.cpp.o"
   "CMakeFiles/emc_router.dir/src/main.cpp.o.d"
   "emc_router"
